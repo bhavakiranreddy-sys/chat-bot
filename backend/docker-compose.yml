@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aura-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    # Volume mount enables hot-reloading inside the container during local development
+    volumes:
+      - .:/app
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: always
